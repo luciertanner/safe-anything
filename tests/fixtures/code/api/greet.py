@@ -21,3 +21,15 @@ def safe(request):
 
 def plain(request):
     return HttpResponse("ok")
+
+
+def flask_query():
+    return f"<p>{request.args['q']}</p>"
+
+
+def flask_concat():
+    return "<h1>Hello " + request.args.get("name", "") + "</h1>"
+
+
+def flask_safe():
+    return f"<p>{escape(request.args['q'])}</p>"
