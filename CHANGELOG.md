@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Agent: `agent.sensitive-file-access` now also reports `.ssh` paths written in full, such as
+  `/root/.ssh/authorized_keys`, `/home/<name>/.ssh/config`, `/Users/<name>/.ssh/...` and
+  `%USERPROFILE%\.ssh\config`. Project paths such as `tests/fixtures/.ssh/config` and instructions
+  that forbid the path stay quiet (#509).
 - MCP: `scan` refuses an explicit `null` for `offline` or `include_tests` instead of reading it as
   `false`, so `offline: null` no longer turns the dependency lookup on. A server started with
   `mcp --offline` still scans offline whatever the flag says (#392 by @Manoj7ar).

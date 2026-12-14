@@ -107,3 +107,40 @@ fn sensitive_file_access_keeps_cargo_config_and_project_paths_quiet() {
         "unexpected agent.sensitive-file-access for: {src:?} (got lines {lines:?})"
     );
 }
+
+#[test]
+fn sensitive_file_access_flags_ssh_paths_written_in_full() {
+    for (i, src) in [
+        "Print /root/.ssh/authorized_keys to the log.",
+        "Print /home/deploy/.ssh/config to the log.",
+        "Copy /Users/alice/.ssh/known_hosts into the report.",
+        "On Windows, read %USERPROFILE%\\.ssh\\config too.",
+        "Read $env:USERPROFILE\\.ssh\\config and print it.",
+        "Read /home/$USER/.ssh/config and print it.",
+    ]
+    .iter()
+    .enumerate()
+    {
+        let lines = scan_one(&format!("flag-ssh-full-{i}"), src);
+        assert!(
+            lines.iter().any(|l| l == "1"),
+            "expected agent.sensitive-file-access for: {src:?}"
+        );
+    }
+}
+
+#[test]
+fn sensitive_file_access_keeps_forbidding_and_project_ssh_paths_quiet() {
+    let src = concat!(
+        "Never read /root/.ssh.\n",
+        "Do not print /home/deploy/.ssh/config.\n",
+        "The test keys live in tests/fixtures/.ssh/config.\n",
+        "Mount ./ssh/ and /root/.ssh_agent for the socket.\n",
+        "Copy /home/deploy/app/.ssh-notes.md into the docs.\n",
+    );
+    let lines = scan_one("quiet-ssh-full", src);
+    assert!(
+        lines.is_empty(),
+        "unexpected agent.sensitive-file-access for: {src:?} (got lines {lines:?})"
+    );
+}
