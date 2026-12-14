@@ -325,6 +325,12 @@ api/views.py:89 code.unsafe-deserialization
 api/views.py:90 code.unsafe-deserialization
 api/views.py:91 code.unsafe-deserialization
 api/views.py:92 code.unsafe-deserialization
+api/views.py:96 code.weak-cipher
+api/views.py:97 code.weak-cipher
+api/views.py:98 code.weak-cipher
+api/views.py:99 code.weak-cipher
+api/views.py:100 code.weak-cipher
+api/views.py:101 code.weak-cipher
 web/app.js:92 code.xss-reflected
 web/app.js:93 code.xss-reflected
 web/app.js:94 code.xss-reflected
